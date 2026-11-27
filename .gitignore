@@ -2,7 +2,7 @@
 data/
 
 # Python environment and caches
-.venv/
+movie-recommender-env/
 __pycache__/
 *.pyc
 .pytest_cache/
