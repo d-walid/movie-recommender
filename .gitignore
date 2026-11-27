@@ -1,0 +1,20 @@
+# Data: MovieLens files and every derived file (Parquet, matrices)
+data/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow tracking store
+mlruns/
+mlflow.db
+
+# Heavy computed objects (sparse matrices, fitted models)
+*.npz
+*.pkl
+*.joblib
