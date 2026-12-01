@@ -1,4 +1,4 @@
-"""Loading of the raw MovieLens 32M files."""
+"""Loading and preparation of the MovieLens 32M ratings."""
 
 from pathlib import Path
 
@@ -28,7 +28,7 @@ def filter_min_counts(
     ratings: pd.DataFrame, min_ratings_per_movie: int, min_ratings_per_user: int
 ) -> pd.DataFrame:
     """Keep only movies and users with enough ratings.
-    Movies are filtered first, then users, in a single pass
+    Movies are filtered first, then users, in a single pass.
     """
 
     movie_counts = ratings["movieId"].value_counts()
