@@ -1,10 +1,12 @@
+"""Tests for the data preparation functions."""
+
 import pandas as pd
 
 from src.data import filter_min_counts
 
 
 def make_ratings() -> pd.DataFrame:
-    """Build a tiny dataset where user 3 drops below the threshold once movie 30 is removed."""
+    """Build ratings where removing movie 30 pushes user 3 below the threshold."""
     return pd.DataFrame(
         {
             "userId": [1, 1, 2, 2, 3, 3],
@@ -14,9 +16,10 @@ def make_ratings() -> pd.DataFrame:
     )
 
 
-
-def test_filter_min_counts_removed_rare_movies_then_users() -> None:
-    result = filter_min_counts(make_ratings(), min_ratings_per_movie=2, min_ratings_per_user=2)
+def test_filter_min_counts_removes_rare_movies_then_users() -> None:
+    result = filter_min_counts(
+        make_ratings(), min_ratings_per_movie=2, min_ratings_per_user=2
+    )
 
     expected = pd.DataFrame(
         {

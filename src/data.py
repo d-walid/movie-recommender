@@ -25,10 +25,9 @@ def load_ratings() -> pd.DataFrame:
 
 
 def filter_min_counts(
-        ratings: pd.DataFrame,
-        min_ratings_per_movie: int,
-        min_ratings_per_user: int) -> pd.DataFrame:
-    """Keep only movies and users with enough ratings. 
+    ratings: pd.DataFrame, min_ratings_per_movie: int, min_ratings_per_user: int
+) -> pd.DataFrame:
+    """Keep only movies and users with enough ratings.
     Movies are filtered first, then users, in a single pass
     """
 
@@ -45,6 +44,5 @@ def filter_min_counts(
 
 
 def load_processed_ratings() -> pd.DataFrame:
-    """Load the ratings saved as Parquet by the exploration notebook.
-    """
+    """Load the ratings saved as Parquet by the exploration notebook."""
     return pd.read_parquet(RATINGS_PARQUET_PATH)
