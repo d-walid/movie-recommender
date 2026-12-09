@@ -5,6 +5,10 @@ import pandas as pd
 # Most recent ratings of each user hidden from the model.
 N_TEST_RATINGS = 10
 
+# Thresholds chosen in notebook 01, counted on training ratings only.
+MIN_RATINGS_PER_MOVIE = 20
+MIN_RATINGS_PER_USER = 1
+
 
 def split_last_n(
         ratings: pd.DataFrame, 
