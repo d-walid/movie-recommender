@@ -97,3 +97,23 @@ def catalog_coverage(
         recommendations["movieId"].isin(catalog), "movieId"
     ]
     return recommended.nunique() / len(catalog)
+
+
+def evaluate(
+        recommendations: pd.DataFrame,
+        held_out: pd.DataFrame,
+        catalog: np.ndarray,
+        k: int = N_RECOMMENDATIONS,
+) -> dict[str, float]:
+    """Score recommendations with the project metrics, the same way for every model.
+    """
+
+    metrics = per_user_metrics(recommendations, held_out, k)
+    return {
+        "precision_at_k": metrics["precision"].mean(),
+        "recall_at_k": metrics["recall"].mean(),
+        "coverage": catalog_coverage(recommendations, catalog),
+
+        # Reported so that two scores are only compared on the same users.
+        "n_evaluated_users": len(metrics)
+    }
