@@ -9,6 +9,9 @@ N_TEST_RATINGS = 10
 MIN_RATINGS_PER_MOVIE = 20
 MIN_RATINGS_PER_USER = 1
 
+# README rule: a movie rated 4 or higher is relevant.
+RELEVANCE_THRESHOLD = 4.0
+
 
 def split_last_n(
         ratings: pd.DataFrame, 
