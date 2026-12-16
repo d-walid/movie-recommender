@@ -7,15 +7,14 @@ from src.evaluation import catalog_coverage, per_user_metrics, split_last_n
 
 
 def make_ratings() -> pd.DataFrame:
-    """Build unsorted ratings where user 2 rated all movies in the same second.
-    """
+    """Build unsorted ratings where user 2 rated all movies in the same second."""
 
     return pd.DataFrame(
         {
             "userId": [1, 1, 1, 2, 2, 2],
             "movieId": [30, 10, 20, 60, 40, 50],
             "rating": [5.0, 3.0, 4.0, 2.0, 1.0, 4.5],
-            "timestamp": [300, 100, 200, 100, 100, 100]
+            "timestamp": [300, 100, 200, 100, 100, 100],
         }
     )
 
@@ -36,17 +35,14 @@ def test_split_last_n_does_not_modify_input() -> None:
 
 def test_per_user_metrics_counts_hits_per_user() -> None:
     recommendations = pd.DataFrame(
-        {
-            "userId": [1, 1, 2, 2],
-            "movieId": [10, 20, 30, 40]
-        }
+        {"userId": [1, 1, 2, 2], "movieId": [10, 20, 30, 40]}
     )
 
     held_out = pd.DataFrame(
         {
             "userId": [1, 1, 1, 2, 3],
             "movieId": [10, 50, 60, 30, 80],
-            "rating": [4.0, 4.5, 2.0, 3.0, 5.0]
+            "rating": [4.0, 4.5, 2.0, 3.0, 5.0],
         }
     )
 
@@ -62,12 +58,9 @@ def test_per_user_metrics_counts_hits_per_user() -> None:
 
 def test_catalog_coverage_counts_each_catalog_movie_once() -> None:
     recommendations = pd.DataFrame(
-        {
-            "userId": [1, 1, 2, 2],
-            "movieId": [10, 20, 20, 99]
-        }
+        {"userId": [1, 1, 2, 2], "movieId": [10, 20, 20, 99]}
     )
     catalog = np.array([10, 20, 30, 40])
 
-    # Movie 20 is recommened twice but counce once; movie 99 is not in the catalog
+    # Movie 20 is recommended twice but counts once; movie 99 is not in the catalog
     assert catalog_coverage(recommendations, catalog) == 0.5

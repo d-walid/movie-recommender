@@ -6,7 +6,8 @@ import pandas as pd
 # Most recent ratings of each user hidden from the model.
 N_TEST_RATINGS = 10
 
-# Thresholds chosen in notebook 01, counted on training ratings only.
+# Thresholds counted on training ratings only. Movies: 20, chosen in notebook 01.
+# Users: any training history; notebook 02 shows why 20 would drop 26% of users.
 MIN_RATINGS_PER_MOVIE = 20
 MIN_RATINGS_PER_USER = 1
 
@@ -18,11 +19,9 @@ N_RECOMMENDATIONS = 10
 
 
 def split_last_n(
-        ratings: pd.DataFrame, 
-        n_test: int = N_TEST_RATINGS
+    ratings: pd.DataFrame, n_test: int = N_TEST_RATINGS
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Split each user's ratings in time: the last `n_test` go to test.
-    """
+    """Split each user's ratings in time: the last `n_test` go to test."""
 
     # movieId breaks timestamp ties so the split is identical on every run.
     ratings = ratings.sort_values(["userId", "timestamp", "movieId"])
@@ -38,9 +37,9 @@ def split_last_n(
 
 
 def per_user_metrics(
-        recommendations: pd.DataFrame,
-        held_out: pd.DataFrame,
-        k: int = N_RECOMMENDATIONS,
+    recommendations: pd.DataFrame,
+    held_out: pd.DataFrame,
+    k: int = N_RECOMMENDATIONS,
 ) -> pd.DataFrame:
     """Compute precision@k and recall@k for each evaluated user.
 
@@ -52,7 +51,7 @@ def per_user_metrics(
         Validation or test ratings (``userId``, ``movieId``, ``rating``),
     k : int
         Number of recommendations per user.
-    
+
     Returns
     ----------
     pd.DataFrame
@@ -85,12 +84,8 @@ def per_user_metrics(
     return metrics
 
 
-def catalog_coverage(
-        recommendations: pd.DataFrame,
-        catalog: np.ndarray
-) -> float:
-    """Share of the catalog recommended to at least one user.
-    """
+def catalog_coverage(recommendations: pd.DataFrame, catalog: np.ndarray) -> float:
+    """Share of the catalog recommended to at least one user."""
 
     # Only catalog movies count, so coverage can never exceed 100%.
     recommended = recommendations.loc[
@@ -100,20 +95,18 @@ def catalog_coverage(
 
 
 def evaluate(
-        recommendations: pd.DataFrame,
-        held_out: pd.DataFrame,
-        catalog: np.ndarray,
-        k: int = N_RECOMMENDATIONS,
+    recommendations: pd.DataFrame,
+    held_out: pd.DataFrame,
+    catalog: np.ndarray,
+    k: int = N_RECOMMENDATIONS,
 ) -> dict[str, float]:
-    """Score recommendations with the project metrics, the same way for every model.
-    """
+    """Score recommendations with the project metrics, the same way for every model."""
 
     metrics = per_user_metrics(recommendations, held_out, k)
     return {
         "precision_at_k": metrics["precision"].mean(),
         "recall_at_k": metrics["recall"].mean(),
         "coverage": catalog_coverage(recommendations, catalog),
-
         # Reported so that two scores are only compared on the same users.
-        "n_evaluated_users": len(metrics)
+        "n_evaluated_users": len(metrics),
     }
